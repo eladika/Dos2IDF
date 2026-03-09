@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסלול השירות שלך</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --navy-mid: #1a2f5e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #faf6ef;
+    --white: #ffffff;
+    --gray-soft: #f0ece4;
+    --gray-text: #6b7280;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: var(--gold);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    margin-right: 28px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 60%, #0f2447 100%);
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,168,76,0.05) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .star-of-david {
+    font-size: 3.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.9;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 1s ease 0.35s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 34px;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(201,168,76,0.5);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 80px 20px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .gold-line {
+    width: 50px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 36px;
+    border-radius: 2px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { box-shadow: 0 8px 28px rgba(13,27,62,0.1); transform: translateY(-3px); }
+  .card-icon { font-size: 2rem; margin-bottom: 14px; }
+  .card h3 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 0.875rem; color: var(--gray-text); line-height: 1.65; }
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: #8b6914;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* ── QUESTIONNAIRE ── */
+  #questionnaire { background: var(--white); }
+  .q-container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 36px;
+  }
+  .progress-bar {
+    background: rgba(13,27,62,0.1);
+    border-radius: 20px;
+    height: 6px;
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .step-indicator {
+    font-size: 0.78rem;
+    color: var(--gray-text);
+    margin-bottom: 6px;
+    font-weight: 500;
+    text-align: left;
+    direction: ltr;
+  }
+  .q-step { display: none; }
+  .q-step.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+  .q-step h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .q-step .q-sub { font-size: 0.875rem; color: var(--gray-text); margin-bottom: 24px; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .option-btn {
+    background: var(--white);
+    border: 1.5px solid #d8d0c2;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: right;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.88rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option-btn .opt-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .option-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .option-btn.selected { border-color: var(--gold); background: rgba(201,168,76,0.12); font-weight: 600; }
+  .checkboxes-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1.5px solid #d8d0c2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-size: 0.88rem;
+    color: var(--navy);
+    user-select: none;
+  }
+  .check-item input { width: 17px; height: 17px; accent-color: var(--gold); flex-shrink: 0; }
+  .check-item:has(input:checked) { border-color: var(--gold); background: rgba(201,168,76,0.08); font-weight: 500; }
+  .q-nav { display: flex; justify-content: space-between; align-items: center; }
+  .btn-nav {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-nav:hover { background: var(--navy-mid); }
+  .btn-nav.gold { background: var(--gold); color: var(--navy); font-weight: 700; }
+  .btn-nav.gold:hover { background: var(--gold-light); }
+  .btn-nav.back { background: transparent; color: var(--gray-text); border: 1px solid #d8d0c2; }
+
+  /* ── RESULTS ── */
+  #results { display: none; background: var(--gray-soft); }
+  .result-header {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 32px 30px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .result-header h2 { font-family: 'Frank Ruhl Libre', serif; font-size: 1.7rem; margin-bottom: 8px; }
+  .result-header p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .result-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--gold);
+    border-radius: 8px;
+    padding: 26px 24px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .result-card:hover { box-shadow: 0 6px 22px rgba(13,27,62,0.1); }
+  .result-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .result-rank {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .result-card h3 { font-family: 'Frank Ruhl Libre', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+  .result-card .why { font-size: 0.85rem; color: #4a6090; margin-bottom: 14px; background: rgba(13,27,62,0.04); padding: 10px 14px; border-radius: 6px; }
+  .result-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; }
+  .meta-label { font-size: 0.7rem; color: var(--gray-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .meta-val { font-size: 0.85rem; color: var(--navy); font-weight: 500; }
+  .compat-bar { width: 80px; height: 6px; background: #e8e0d0; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .compat-fill { height: 100%; background: var(--gold); border-radius: 3px; }
+  .restart-btn {
+    display: block;
+    margin: 30px auto 0;
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    padding: 11px 28px;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .restart-btn:hover { background: var(--navy); color: var(--white); }
+
+  /* ── COMPARISON TABLE ── */
+  #comparison { background: var(--white); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  thead { background: var(--navy); color: var(--white); }
+  th { padding: 14px 16px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.4px; }
+  td { padding: 13px 16px; border-bottom: 1px solid #ede8df; color: var(--navy); }
+  tr:hover td { background: rgba(201,168,76,0.05); }
+  .yes { color: #1a7a3c; font-weight: 600; }
+  .partial { color: #b07d1a; font-weight: 600; }
+  .no { color: #9ca3af; }
+
+  /* ── INFO SECTION ── */
+  #info { background: var(--navy); color: var(--white); }
+  #info .section-title { color: var(--white); }
+  #info .gold-line { background: var(--gold); }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .info-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 24px 20px;
+  }
+  .info-card h4 { font-family: 'Frank Ruhl Libre', serif; font-size: 1.05rem; color: var(--gold-light); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .info-card p { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--cream); }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--navy);
+    user-select: none;
+  }
+  .faq-q span { font-size: 1.1rem; color: var(--gold); transition: transform 0.2s; }
+  .faq-item.open .faq-q span { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 4px 18px; font-size: 0.875rem; color: #4a5568; line-height: 1.75; }
+  .faq-item.open .faq-a { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header { padding: 14px 20px; }
+    nav { display: none; }
+    .q-container { padding: 28px 20px; }
+    .options-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">✡ מסלול השירות שלך</div>
+  <nav>
+    <a href="#paths">מסלולים</a>
+    <a href="#questionnaire">שאלון</a>
+    <a href="#comparison">השוואה</a>
+    <a href="#info">מידע</a>
+    <a href="#faq">שאלות נפוצות</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="star-of-david">✡</div>
+  <h1>מצא את <span>מסלול השירות</span><br>המתאים לך</h1>
+  <p>כלי חינמי לצעירים דתיים וחרדים לגלות את הדרך הטובה ביותר לתרום למדינה, תוך שמירה מלאה על אורח החיים הדתי.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollToQ()">▶ התחל שאלון אישי</button>
+    <button class="btn-secondary" onclick="document.getElementById('paths').scrollIntoView({behavior:'smooth'})">גלה את המסלולים</button>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section class="section" id="paths">
+  <div class="section-inner">
+    <div class="section-title">מסלולי שירות מרכזיים</div>
+    <div class="gold-line"></div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🪖</div>
+        <h3>שירות קרבי</h3>
+        <p>גדודים דתיים כמו נצח יהודה, גדוד הצנחנים ויחידות שמירה. סביבה דתית, כשרות מלאה, מניינים ולימוד תורה.</p>
+        <span class="badge">התאמה גבוהה לדתיים לאומיים</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>יחידות טכנולוגיה</h3>
+        <p>סייבר, מודיעין, תמיכה טכנולוגית. מתאים לבעלי כישורים טכניים. שירות לרוב בסיסי עם גמישות רבה.</p>
+        <span class="badge">מתאים לכל הרמות הדתיות</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>הסדר ישיבה</h3>
+        <p>שילוב לימוד תורה ושירות צבאי. כ-5 שנים: חלופות בין בית המדרש לשירות פעיל. מוכר ע"י צה"ל.</p>
+        <span class="badge">מיוחד לדתיים לאומיים</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>שירות לאומי</h3>
+        <p>בתי חולים, בתי ספר, שירותי חירום ורווחה. שנה עד שנתיים. אפשרות מצוינת למי שאינו מתגייס לצבא.</p>
+        <span class="badge">מתאים לחרדים ולנשים</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>שירות רפואי</h3>
+        <p>חובשים, רפואה צבאית, פסיכולוגים, אחיות. שירות מצילות חיים עם הדרכה מקצועית מלאה.</p>
+        <span class="badge">לכל רמות הכשרה</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕊️</div>
+        <h3>תוכניות חרדים מיוחדות</h3>
+        <p>נחל חרדי, גרעיני חרדים. סביבה שמירתית מהודקת: פרדה מלאה, כשרות מחמירה, מניינים קבועים.</p>
+        <span class="badge">ייעודי לחרדים</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONNAIRE -->
+<section class="section" id="questionnaire">
+  <div class="section-inner">
+    <div class="section-title">שאלון התאמה אישי</div>
+    <div class="gold-line"></div>
+    <div class="q-container">
+      <div class="step-indicator" id="stepLabel">שלב 1 מתוך 5</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+
+      <!-- STEP 1: Profile -->
+      <div class="q-step active" id="step1">
+        <h2>פרופיל אישי</h2>
+        <p class="q-sub">בחר את הרמה הדתית שמאפיינת אותך</p>
+        <div class="options-grid" id="religLevel">
+          <button class="option-btn" data-val="haredi" onclick="selectOption(this,'religLevel')"><span class="opt-icon">🎓</span> חרדי</button>
+          <button class="option-btn" data-val="dati" onclick="selectOption(this,'religLevel')"><span class="opt-icon">✡</span> דתי לאומי</button>
+          <button class="option-btn" data-val="masorti" onclick="selectOption(this,'religLevel')"><span class="opt-icon">🕍</span> מסורתי</button>
+          <button class="option-btn" data-val="other" onclick="selectOption(this,'religLevel')"><span class="opt-icon">🤔</span> אחר</button>
+        </div>
+        <p class="q-sub">גיל</p>
+        <div class="options-grid" id="ageGroup">
+          <button class="option-btn" data-val="16-18" onclick="selectOption(this,'ageGroup')"><span class="opt-icon">🧑</span> 16-18</button>
+          <button class="option-btn" data-val="18-21" onclick="selectOption(this,'ageGroup')"><span class="opt-icon">👨</span> 18-21</button>
+          <button class="option-btn" data-val="21+" onclick="selectOption(this,'ageGroup')"><span class="opt-icon">👨‍💼</span> 21+</button>
+        </div>
+        <div class="q-nav">
+          <span></span>
+          <button class="btn-nav gold" onclick="nextStep(1)">המשך ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Military willingness -->
+      <div class="q-step" id="step2">
+        <h2>נכונות לשירות צבאי</h2>
+        <p class="q-sub">מה גישתך לשירות בצה"ל?</p>
+        <div class="options-grid" id="milWill">
+          <button class="option-btn" data-val="yes" onclick="selectOption(this,'milWill')"><span class="opt-icon">💪</span> כן, בהחלט</button>
+          <button class="option-btn" data-val="maybe" onclick="selectOption(this,'milWill')"><span class="opt-icon">🤷</span> אולי, תלוי תנאים</button>
+          <button class="option-btn" data-val="national" onclick="selectOption(this,'milWill')"><span class="opt-icon">🏘️</span> מעדיף שירות לאומי</button>
+          <button class="option-btn" data-val="unsure" onclick="selectOption(this,'milWill')"><span class="opt-icon">❓</span> לא בטוח</button>
+        </div>
+        <div class="q-nav">
+          <button class="btn-nav back" onclick="prevStep(2)">→ חזור</button>
+          <button class="btn-nav gold" onclick="nextStep(2)">המשך ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Physical -->
+      <div class="q-step" id="step3">
+        <h2>כושר גופני</h2>
+        <p class="q-sub">כיצד תתאר את המצב הגופני שלך?</p>
+        <div class="options-grid" id="physCap">
+          <button class="option-btn" data-val="high" onclick="selectOption(this,'physCap')"><span class="opt-icon">🏋️</span> מצוין, מסוגל לתפקידים קרביים</button>
+          <button class="option-btn" data-val="mid" onclick="selectOption(this,'physCap')"><span class="opt-icon">🚶</span> בינוני</button>
+          <button class="option-btn" data-val="low" onclick="selectOption(this,'physCap')"><span class="opt-icon">🪑</span> מעדיף תפקיד לא-קרבי</button>
+        </div>
+        <div class="q-nav">
+          <button class="btn-nav back" onclick="prevStep(3)">→ חזור</button>
+          <button class="btn-nav gold" onclick="nextStep(3)">המשך ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Religious needs -->
+      <div class="q-step" id="step4">
+        <h2>דרישות דתיות</h2>
+        <p class="q-sub">בחר את כל הדרישות החשובות לך</p>
+        <div class="checkboxes-group" id="relNeeds">
+          <label class="check-item"><input type="checkbox" value="kosher"> כשרות מהודקת</label>
+          <label class="check-item"><input type="checkbox" value="separate"> הפרדה מגדרית מלאה</label>
+          <label class="check-item"><input type="checkbox" value="learning"> זמן לימוד תורה יומי</label>
+          <label class="check-item"><input type="checkbox" value="prayer"> תפילה במניין (3 פעמים ביום)</label>
+          <label class="check-item"><input type="checkbox" value="shabbat"> שמירת שבת מוחלטת</label>
+          <label class="check-item"><input type="checkbox" value="modest"> סביבה צנועה</label>
+        </div>
+        <div class="q-nav">
+          <button class="btn-nav back" onclick="prevStep(4)">→ חזור</button>
+          <button class="btn-nav gold" onclick="nextStep(4)">המשך ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Skills -->
+      <div class="q-step" id="step5">
+        <h2>כישורים ועניין</h2>
+        <p class="q-sub">מה הכישורים וההעדפות המקצועיות שלך?</p>
+        <div class="checkboxes-group" id="skills">
+          <label class="check-item"><input type="checkbox" value="tech"> טכנולוגיה / תכנות</label>
+          <label class="check-item"><input type="checkbox" value="intel"> מודיעין / ניתוח</label>
+          <label class="check-item"><input type="checkbox" value="edu"> חינוך / הוראה</label>
+          <label class="check-item"><input type="checkbox" value="med"> רפואה / עזרה ראשונה</label>
+          <label class="check-item"><input type="checkbox" value="logistics"> לוגיסטיקה / ניהול</label>
+          <label class="check-item"><input type="checkbox" value="combat"> קרבי / שמירה</label>
+          <label class="check-item"><input type="checkbox" value="social"> עבודה סוציאלית / קהילה</label>
+        </div>
+        <div class="q-nav">
+          <button class="btn-nav back" onclick="prevStep(5)">→ חזור</button>
+          <button class="btn-nav gold" onclick="calcResults()">🔍 קבל המלצה אישית</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section" id="results">
+  <div class="section-inner">
+    <div class="result-header">
+      <div style="font-size:2rem;margin-bottom:10px;">✡</div>
+      <h2>המלצת המסלול האישית שלך</h2>
+      <p>על בסיס תשובותיך, אלה המסלולים המתאימים לך ביותר</p>
+    </div>
+    <div id="resultsContainer"></div>
+    <button class="restart-btn" onclick="restartQ()">↺ ענה שוב על השאלון</button>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section" id="comparison">
+  <div class="section-inner">
+    <div class="section-title">טבלת השוואה מקיפה</div>
+    <div class="gold-line"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>מסלול שירות</th>
+            <th>שירות קרבי</th>
+            <th>סביבה דתית</th>
+            <th>הפרדה מגדרית</th>
+            <th>משך שירות</th>
+            <th>כשרות מהודקת</th>
+            <th>לימוד תורה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>נצח יהודה</strong></td><td class="yes">✓ כן</td><td class="yes">גבוהה</td><td class="yes">✓ כן</td><td>3 שנים</td><td class="yes">✓ כן</td><td class="partial">חלקי</td></tr>
+          <tr><td><strong>הסדר ישיבה</strong></td><td class="partial">חלקי</td><td class="yes">גבוהה מאוד</td><td class="yes">✓ כן</td><td>5 שנים</td><td class="yes">✓ כן</td><td class="yes">✓ כן</td></tr>
+          <tr><td><strong>נחל חרדי</strong></td><td class="yes">✓ כן</td><td class="yes">גבוהה מאוד</td><td class="yes">✓ כן</td><td>2-3 שנים</td><td class="yes">✓ כן</td><td class="partial">חלקי</td></tr>
+          <tr><td><strong>יחידת סייבר / טכנולוגיה</strong></td><td class="no">לא</td><td class="partial">בינונית</td><td class="partial">חלקי</td><td>3 שנים</td><td class="partial">חלקי</td><td class="no">לא</td></tr>
+          <tr><td><strong>רפואה צבאית</strong></td><td class="no">לא</td><td class="partial">בינונית</td><td class="partial">חלקי</td><td>3 שנים</td><td class="partial">חלקי</td><td class="no">לא</td></tr>
+          <tr><td><strong>שירות לאומי - בריאות</strong></td><td class="no">לא</td><td class="yes">גבוהה</td><td class="yes">✓ כן</td><td>1-2 שנים</td><td class="yes">✓ כן</td><td class="partial">גמיש</td></tr>
+          <tr><td><strong>שירות לאומי - חינוך</strong></td><td class="no">לא</td><td class="yes">גבוהה</td><td class="yes">✓ כן</td><td>1-2 שנים</td><td class="yes">✓ כן</td><td class="partial">גמיש</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="section" id="info">
+  <div class="section-inner">
+    <div class="section-title">חיים דתיים בצבא ובשירות לאומי</div>
+    <div class="gold-line"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>🍽️ כשרות</h4>
+        <p>בגדודים דתיים קיים מטבח כשר מהודק עם ממד"ה. בסיסים רבים מציעים אוכל כשר, ובנחל חרדי ישנה כשרות חרדית מלאה.</p>
+      </div>
+      <div class="info-card">
+        <h4>🕍 תפילה ומניינים</h4>
+        <p>הצבא מאפשר תפילה 3 פעמים ביום. בגדודים דתיים מתקיימים מניינים קבועים, ויש עדיפות לשחרור לפני קדיש ותפילות חגים.</p>
+      </div>
+      <div class="info-card">
+        <h4>📖 לימוד תורה</h4>
+        <p>בהסדר ישיבה ישנה חלוקה מוסדית בין לימוד לשירות. ביחידות דתיות אחרות קיימים שיעורים בערב, וחלקן אפילו ב"שחרית".</p>
+      </div>
+      <div class="info-card">
+        <h4>✋ הפרדה מגדרית</h4>
+        <p>גדודי גברים בנצח יהודה ונחל חרדי שומרים על הפרדה מלאה. בשירות לאומי ניתן לבחור מסגרות ייעודיות לנשים בנפרד.</p>
+      </div>
+      <div class="info-card">
+        <h4>🕯️ שבת וחגים</h4>
+        <p>הצבא מחויב בשמירת שבת למי שמוגדר שומר שבת. ניתן לקבל פטור משמירה בשבת בתפקידים רבים ומשחרור לחגים.</p>
+      </div>
+      <div class="info-card">
+        <h4>🤝 ארגוני תמיכה</h4>
+        <p>ישיבות הסדר, אמי"ת, צה"ל ואני, הרבנות הצבאית - כולם מסייעים בהכנה, ייעוץ ותמיכה לאורך השירות.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="section-title">שאלות נפוצות</div>
+    <div class="gold-line"></div>
+    <div id="faqList">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">האם ניתן לשרת בצבא ולשמור על אורח חיים חרדי? <span>+</span></div>
+        <div class="faq-a">כן. יחידות כמו נחל חרדי ונצח יהודה תוכננו במיוחד לחרדים. כשרות מהודקת, הפרדה מגדרית מלאה, מניינים קבועים ואווירה תורנית קיימים בפועל. מאות חרדים משרתים בהצלחה ומספרם גדל משנה לשנה.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">מה ההבדל בין הסדר ישיבה לשירות רגיל? <span>+</span></div>
+        <div class="faq-a">בהסדר ישיבה, השירות נמשך כ-5 שנים ומחולק לשלבים: לימוד בישיבה, שירות פעיל, ושוב לימוד. זה מאפשר לשמור על רמה תורנית גבוהה לצד שירות צבאי מלא. מתאים לדתיים לאומיים בעיקר.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">מה אפשרויות השירות הלאומי לנשים חרדיות? <span>+</span></div>
+        <div class="faq-a">שירות לאומי מציע מסגרות ייעודיות: בתי חולים, בתי ספר חרדיים, מסגרות לגיל הרך, שירות חברתי, ספריות ועוד. ניתן לשרת בסביבה חרדית מלאה. אורך השירות: שנה עד שנתיים.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">האם ניתן לקבל פטור ולשרת בצורה אחרת? <span>+</span></div>
+        <div class="faq-a">מי שזכאי לדחיית גיוס מסיבות תורניות יכול לבחור בשירות לאומי כמסלול תרומה לחברה. המדינה מכירה בשני המסלולים כשירות ציבורי לגיטימי.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">כיצד בוחרים את היחידה המתאימה? <span>+</span></div>
+        <div class="faq-a">ענה על השאלון למעלה וקבל המלצה אישית. בנוסף, מומלץ לפנות לרבנות הישיבה, לגורמי ייעוח בישיבה ולהרבנות הצבאית לפגישת ייעוץ לפני הגיוס.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>נבנה כדי לסייע לצעירים דתיים וחרדים למצוא את <strong>מסלול השירות</strong> הנכון עבורם.</p>
+  <p style="margin-top:8px;">המידע מובא לצורך הדרכה כללית בלבד. לייעוץ מפורט פנה לרבנות הצבאית או גוף ייעוץ מוסמך.</p>
+</footer>
+
+<script>
+// ── State ──
+const answers = {};
+let currentStep = 1;
+const totalSteps = 5;
+
+function scrollToQ() {
+  document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+}
+
+function selectOption(btn, groupId) {
+  document.querySelectorAll(`#${groupId} .option-btn`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[groupId] = btn.dataset.val;
+}
+
+function updateProgress(step) {
+  const pct = (step / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stepLabel').textContent = `שלב ${step} מתוך ${totalSteps}`;
+}
+
+function nextStep(from) {
+  document.getElementById('step' + from).classList.remove('active');
+  currentStep = from + 1;
+  document.getElementById('step' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+}
+
+function prevStep(from) {
+  document.getElementById('step' + from).classList.remove('active');
+  currentStep = from - 1;
+  document.getElementById('step' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+}
+
+// ── Matching Engine ──
+const pathsDB = [
+  {
+    id: 'nachal_haredi',
+    name: 'נחל חרדי',
+    icon: '🕍',
+    desc: 'גדוד חרדי מאושר, שמירה קפדנית על אורח חיים חרדי מלא: כשרות, הפרדה, מניינים.',
+    religion: 'חרדי / גבוהה מאוד',
+    physical: 'בינוני עד גבוה',
+    length: '2-3 שנים',
+    score: (a) => {
+      let s = 0;
+      if (a.religLevel === 'haredi') s += 40;
+      if (a.milWill === 'yes' || a.milWill === 'maybe') s += 30;
+      if (a.physCap === 'high' || a.physCap === 'mid') s += 15;
+      const needs = a.relNeeds || [];
+      if (needs.includes('kosher')) s += 10;
+      if (needs.includes('separate')) s += 10;
+      if (needs.includes('prayer')) s += 8;
+      return s;
+    },
+    why: 'מתאים לחרדים שמוכנים לשרת בסביבה שומרתית מלאה'
+  },
+  {
+    id: 'hesder',
+    name: 'הסדר ישיבה',
+    icon: '📖',
+    desc: 'שילוב לימוד תורה מעמיק עם שירות צבאי פעיל. כ-5 שנים. הגדרה מרכזית של הדתי לאומי.',
+    religion: 'דתי לאומי / גבוהה',
+    physical: 'בינוני',
+    length: '5 שנים (חלוקה)',
+    score: (a) => {
+      let s = 0;
+      if (a.religLevel === 'dati') s += 45;
+      if (a.milWill === 'yes') s += 25;
+      const needs = a.relNeeds || [];
+      if (needs.includes('learning')) s += 20;
+      if (needs.includes('prayer')) s += 8;
+      return s;
+    },
+    why: 'מתאים לדתיים לאומיים שרוצים לשמור על רמה תורנית לצד שירות משמעותי'
+  },
+  {
+    id: 'netzah',
+    name: 'נצח יהודה',
+    icon: '🪖',
+    desc: 'גדוד דתי קרבי עם יסוד תורני. כשרות, מניינים, הפרדה. שירות קרבי מלא בתנאים דתיים.',
+    religion: 'דתי-חרדי / גבוהה',
+    physical: 'גבוה',
+    length: '3 שנים',
+    score: (a) => {
+      let s = 0;
+      if (a.physCap === 'high') s += 30;
+      if (a.milWill === 'yes') s += 30;
+      if (a.religLevel === 'dati' || a.religLevel === 'haredi') s += 20;
+      const skills = a.skills || [];
+      if (skills.includes('combat')) s += 20;
+      return s;
+    },
+    why: 'לחרדים ודתיים לאומיים עם כושר גבוה ורצון לשירות קרבי'
+  },
+  {
+    id: 'cyber',
+    name: 'יחידת סייבר / מודיעין',
+    icon: '💻',
+    desc: 'תפקידים טכנולוגיים במודיעין, סייבר, מחשוב. לרוב ביסוד קרוב לבית. גמישות יחסית.',
+    religion: 'כל הרמות',
+    physical: 'נמוך',
+    length: '3 שנים',
+    score: (a) => {
+      let s = 0;
+      const skills = a.skills || [];
+      if (skills.includes('tech')) s += 40;
+      if (skills.includes('intel')) s += 35;
+      if (a.milWill === 'yes' || a.milWill === 'maybe') s += 20;
+      if (a.physCap === 'low') s += 10;
+      return s;
+    },
+    why: 'לבעלי כישורים טכנולוגיים שרוצים לתרום בתחום מקצועי'
+  },
+  {
+    id: 'national_health',
+    name: 'שירות לאומי - רפואה',
+    icon: '🏥',
+    desc: 'שירות בבתי חולים, מרפאות ומסגרות רפואיות. תרומה משמעותית עם לימוד מקצועי.',
+    religion: 'כל הרמות (ייעודי לנשים)',
+    physical: 'נמוך',
+    length: '1-2 שנים',
+    score: (a) => {
+      let s = 0;
+      const skills = a.skills || [];
+      if (skills.includes('med')) s += 45;
+      if (a.milWill === 'national' || a.milWill === 'unsure') s += 30;
+      if (a.religLevel === 'haredi') s += 15;
+      if (skills.includes('social')) s += 10;
+      return s;
+    },
+    why: 'מתאים לאלה שרוצים לתרום בתחום הבריאות מחוץ למסגרת הצבאית'
+  },
+  {
+    id: 'national_edu',
+    name: 'שירות לאומי - חינוך',
+    icon: '📚',
+    desc: 'עבודה בבתי ספר, גני ילדים ומסגרות חינוכיות. בניית עתיד החברה הישראלית.',
+    religion: 'כל הרמות',
+    physical: 'נמוך',
+    length: '1-2 שנים',
+    score: (a) => {
+      let s = 0;
+      const skills = a.skills || [];
+      if (skills.includes('edu')) s += 45;
+      if (a.milWill === 'national' || a.milWill === 'unsure') s += 25;
+      if (a.religLevel === 'haredi') s += 15;
+      if (skills.includes('social')) s += 15;
+      return s;
+    },
+    why: 'למי שאוהב חינוך וטיפול בילדים ומבקש שירות בסביבה ייעודית'
+  }
+];
+
+function getCheckboxValues(groupId) {
+  return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(i => i.value);
+}
+
+function calcResults() {
+  answers.relNeeds = getCheckboxValues('relNeeds');
+  answers.skills = getCheckboxValues('skills');
+
+  const scored = pathsDB.map(p => ({ ...p, total: p.score(answers) }))
+    .sort((a, b) => b.total - a.total)
+    .slice(0, 4);
+
+  const container = document.getElementById('resultsContainer');
+  container.innerHTML = '';
+
+  scored.forEach((p, i) => {
+    const compat = Math.min(100, Math.round((p.total / 120) * 100));
+    container.innerHTML += `
+      <div class="result-card">
+        <div class="result-card-header">
+          <div>
+            <div style="font-size:1.8rem;margin-bottom:6px;">${p.icon}</div>
+            <h3>${p.name}</h3>
+          </div>
+          <div class="result-rank">${i + 1}</div>
+        </div>
+        <p class="why">💡 ${p.why}</p>
+        <p style="font-size:0.85rem;color:#4a5568;margin-bottom:14px;">${p.desc}</p>
+        <div class="result-meta">
+          <div class="meta-item">
+            <span class="meta-label">סביבה דתית</span>
+            <span class="meta-val">${p.religion}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">כושר נדרש</span>
+            <span class="meta-val">${p.physical}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">משך שירות</span>
+            <span class="meta-val">${p.length}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">התאמה</span>
+            <div class="compat-bar"><div class="compat-fill" style="width:${compat}%"></div></div>
+            <span class="meta-val" style="font-size:0.78rem;">${compat}%</span>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('results').style.display = 'block';
+  setTimeout(() => document.getElementById('results').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+function restartQ() {
+  currentStep = 1;
+  document.querySelectorAll('.q-step').forEach((s, i) => {
+    s.classList.toggle('active', i === 0);
+  });
+  updateProgress(1);
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.check-item input').forEach(c => c.checked = false);
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
